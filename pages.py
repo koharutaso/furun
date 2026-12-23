@@ -7,6 +7,7 @@ PUB = ROOT / "public"
 CONF = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 SITE = CONF["url"].rstrip("/")   # 例 https://example.com
 INDEX = CONF["index"]            # false の間は検索結果に出さない（独自ドメインをつないだら true にする）
+OG_VER = 2     # 画像を描き直したら増やす（Xなどが古い画像を使い回すため）
 OG_MAX = 160   # public/og/ に用意してある日数の上限
 # 地点番号: (URL, 表示名, 都道府県)
 C = {k: v.split() for k, v in (l.split(":") for l in """47412:sapporo 札幌 北海道
@@ -87,6 +88,11 @@ def calc(s, today):
                 mm=(r[2] if r else 0) + (s["now"] if rain else 0))
 
 
+def image(slug, n):
+    """街の名前入り → 名前なし → トップ用 の順に、ある画像を使う"""
+    return next(p for p in (f"{slug}/{n}", str(n), "top") if (PUB / "og" / f"{p}.png").exists())
+
+
 def decorate(data):
     for s in data["st"]:
         s["slug"], s["full"] = C[s["id"]][0], full(s["id"])
@@ -110,11 +116,11 @@ def view(s, data, root):
                f"{md(c['start'])}から、あわせて{c['mm']:.1f}mm" if c["rain"] else f"今日はまだ記録なし。降れば{n + 1}日連続！")
         rk = "歴代1位、更新中！！" if c["left"] < 0 else "歴代1位に並んだ！！" if c["left"] == 0 else f"歴代 {c['rank']}"
         rk2 = f"1位は{m[0]}日連続（{ymd(m[1])}から）。あと{c['left']}日で並ぶ" if c["left"] > 0 else f"これまでの1位は{m[0]}日連続（{ymd(m[1])}から）"
-        og = f"{C[s['id']][1]}、" + (f"{n}日連続で降ってる！" if n > 1 else "雨が降って1日目。") + ("歴代1位！！" if c["left"] <= 0 else f"歴代{c['rank']}")
+        og = f"{s['full']}、" + (f"{n}日連続で降ってる！" if n > 1 else "雨が降って1日目。") + ("歴代1位！！" if c["left"] <= 0 else f"歴代{c['rank']}")
     else:
         sub = f"雨なし{c['dry']}日目。最後に降ったのは{md(s['wet'])}"
         rk, rk2 = f"歴代1位は {m[0]}日連続", f"{ymd(m[1])}〜{ymd(m[2])}（{s['first'][:4]}年からの記録）"
-        og = f"{C[s['id']][1]}の雨はおやすみ中。歴代1位は{m[0]}日連続"
+        og = f"{s['full']}の雨はおやすみ中。歴代1位は{m[0]}日連続"
     rows = "".join(f'<li><span class="pop">{1 + sum(u[0] > t[0] for u in top) + (n > t[0])}</span><div class="b" style="--w:{max(3, t[0] / max(m[0], n) * 100):.1f}%"><span><b>{t[0]}日</b>{span(t[1], t[2])}</span></div></li>' for t in top)
     towns = "".join(f'<a href="{root}{C[k][0]}/" data-id="{k}">{C[k][1]}</a>' for k in C)
     return c, og, dict(NUM=n, UNIT="日" if n else "日。", SAY="連続で降ってる！" if n else "雨はおやすみ中", SUB=sub, RK=rk, RK2=rk2,
@@ -131,15 +137,15 @@ def write(data):
     files = {}
     _, _, v = view(st["47662"], data, "")
     title = "いつまで降るん｜今日で何日連続の雨？歴代何位？"
-    v.update(TITLE=title, OGT=title, H1="今日で何日連続雨？ それ、歴代何位？", PLACE="", HOME="./", CANON=canon("/"), IMG=f"{SITE}/og/top.png",
+    v.update(TITLE=title, OGT=title, H1="今日で何日連続雨？ それ、歴代何位？", PLACE="", HOME="./", CANON=canon("/"), IMG=f"{SITE}/og/top.png?v={OG_VER}",
              DESC="連続降水記録が見やすいサイト。東京、大阪など全国57の街の連続降水日数と、1886年からの歴代ランキングがひと目でわかる。雨も雪も、毎日自動で更新。")
     files["index.html"] = fill(tpl, v)
     for k, s in st.items():
         slug, name, _ = C[k]
         c, og, v = view(s, data, "../")
         m = s["top"][0]
-        v.update(TITLE=f"{full(k)}の連続雨は今日で何日？歴代何位？｜いつまで降るん", OGT=f"{og}｜いつまで降るん", H1=f"{full(k)}の連続雨は今日で何日？",
-                 PLACE=k, HOME="../", CANON=canon(f"/{slug}/"), IMG=f"{SITE}/og/{c['n'] if c['n'] <= OG_MAX else 'top'}.png",
+        v.update(TITLE=f"{full(k)}の連続雨は今日で何日？歴代何位？｜いつまで降るん", OGT=og, H1=f"{full(k)}の連続雨は今日で何日？",
+                 PLACE=k, HOME="../", CANON=canon(f"/{slug}/"), IMG=f"{SITE}/og/{image(slug, c['n'])}.png?v={OG_VER}",
                  DESC=f"{full(k)}の連続降水日数を毎日自動で更新。いまの連続が歴代何位かひと目でわかる。連続降水記録の1位は{m[0]}日（{span(m[1], m[2])}）。歴代トップ10と最近30日の雨も。")
         files[f"{slug}/index.html"] = re.sub(r'<meta name="claude:search".*\n', "", fill(tpl, v))
     if INDEX:

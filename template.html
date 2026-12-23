@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="日本各地で雨が何日連続で降っているか、それが歴代何位かをひと目で見せるサイト。地点を選ぶと、てるてる坊主が浮かぶ雨のタンクが、歴代1位の記録に向かってたまっていく。全国の顔つきタイル地図、歴代トップ10、最近30日の雨つぶカレンダーつき。連続降水日数、連続降雨記録ランキング。">
+<meta name="description" content="{{DESC}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="いつまで降るん"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="{{OGT}}"><meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{IMG}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{CANON}}<link rel="icon" href="{{ROOT}}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{{ROOT}}icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ROOT}}style.css">
+</head><body data-root="{{ROOT}}" data-place="{{PLACE}}">
+
+<section id="hero"><div class="in">
+ <div class="bar"><a class="logo" href="{{HOME}}">いつまで降るん</a><h1>{{H1}}</h1></div>
+ <p id="late" hidden></p>
+ <div class="hg"><div aria-live="polite">
+  <label class="pick"><select id="place" aria-label="地点を選ぶ"></select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="#302a5e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+  <div class="big"><span id="num">{{NUM}}</span><span id="unit">{{UNIT}}</span></div>
+  <p id="say">{{SAY}}</p>
+  <p id="sub">{{SUB}}</p>
+  <div class="rank"><b id="rk">{{RK}}</b><span id="rk2">{{RK2}}</span></div>
+  <div class="acts"><a id="share" target="_blank" rel="noopener">Xでみんなに言う</a><span id="clock">{{CLOCK}}</span></div>
+ </div><svg id="tank" viewBox="0 -26 480 566" role="img" aria-label="歴代1位の記録までの、雨のたまりぐあい"></svg></div>
+</div></section>
+
+<section id="one"><div class="in two">
+ <div><h2 id="th">{{TH}}</h2><ol class="rows" id="top">{{TOP}}</ol><p class="note" id="about">{{ABOUT}}</p></div>
+ <div><h2>最近30日</h2><div id="cal"></div><p class="note">しずくが大きいほど、たくさん降った日。いちばん小さいのは、ぱらっと降っただけの日だよ。</p></div>
+</div></section>
+
+<section id="zen"><div class="in">
+ <div class="mapbox"><div class="lead"><h2>全国の<br>いまの連続日数</h2><p id="cnt" class="pop"></p><p>タイルを押すと、その街の記録が見られるよ</p><ul id="key"></ul></div>
+ <div id="map"></div></div>
+ <h3 class="exh">ほかにも見たい、雨や雪の街</h3><div id="ex"></div>
+</div></section>
+
+<section id="rank"><div class="in two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+ <div><h2>いま降り続いてる街</h2><ol class="rows" id="now"></ol></div>
+ <div><h2>57の街の歴代トップ10</h2><ol class="rows" id="all"></ol><p class="note">同じ街が何度も入ることもあるよ。</p></div>
+</div></section>
+
+<footer><div class="in"><h2>数えかた</h2><p>「いつまで降るん」は、全国57の街の連続降水日数と歴代の連続降水記録を、見やすくまとめたサイトだよ。</p><ul>
+<li>雨か雪が少しでも降った日を「降った日」と数えるよ。ぱらっと降っただけ（0.5mm未満）の日も入れる。</li>
+<li>今日の分は、0.5mm以上降ったらすぐ足す。ぱらっと降っただけの日は、次の日に気象庁の記録が出てから足すよ。</li>
+<li>だから今日まだ増えていなくても、きのうまでの連続はそのまま出してる。</li>
+<li>順位は、1886年以降（それより遅く観測が始まった街は、始まってから）に起きた「連続」ぜんぶの中での順位。観測が抜けた日は、そこで途切れたことにしてる。</li>
+<li>県庁のある街が基本。埼玉は熊谷、滋賀は彦根の記録だよ。</li>
+<li>今日と最近の数字は速報なので、あとで変わることがある。</li></ul>
+<p>出典：<a href="https://www.data.jma.go.jp/risk/obsdl/index.php">気象庁「過去の気象データ・ダウンロード」</a>、<a href="https://www.data.jma.go.jp/stats/data/mdrr/index.html">「最新の気象データ」</a>を加工して作成。気象庁とは関係のない非公式サイトです。</p>
+<nav aria-labelledby="tw"><h2 id="tw">街ごとの連続雨</h2><p id="towns">{{TOWNS}}</p></nav>
+</div></footer>
+
+<script src="{{ROOT}}app.js"></script></body></html>

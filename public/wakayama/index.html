@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>和歌山の連続雨は今日で何日？歴代何位？｜いつまで降るん</title>
+<meta name="description" content="和歌山の連続降水日数を毎日自動で更新。いまの連続が歴代何位かひと目でわかる。連続降水記録の1位は28日（2019/6/26〜7/23）。歴代トップ10と最近30日の雨も。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="いつまで降るん"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="和歌山、雨が降って1日目。歴代6,842位タイ｜いつまで降るん"><meta property="og:description" content="和歌山の連続降水日数を毎日自動で更新。いまの連続が歴代何位かひと目でわかる。連続降水記録の1位は28日（2019/6/26〜7/23）。歴代トップ10と最近30日の雨も。">
+<meta property="og:image" content="/og/1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body data-root="../" data-place="47777">
+
+<section id="hero"><div class="in">
+ <div class="bar"><a class="logo" href="../">いつまで降るん</a><h1>和歌山の連続雨は今日で何日？</h1></div>
+ <p id="late" hidden></p>
+ <div class="hg"><div aria-live="polite">
+  <label class="pick"><select id="place" aria-label="地点を選ぶ"></select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="#302a5e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+  <div class="big"><span id="num">1</span><span id="unit">日</span></div>
+  <p id="say">連続で降ってる！</p>
+  <p id="sub">12/23から、あわせて0.5mm</p>
+  <div class="rank"><b id="rk">歴代 6,842位タイ</b><span id="rk2">1位は28日連続（2019/6/26から）。あと27日で並ぶ</span></div>
+  <div class="acts"><a id="share" target="_blank" rel="noopener">Xでみんなに言う</a><span id="clock">12/23 20:00までの観測</span></div>
+ </div><svg id="tank" viewBox="0 -26 480 566" role="img" aria-label="歴代1位の記録までの、雨のたまりぐあい"></svg></div>
+</div></section>
+
+<section id="one"><div class="in two">
+ <div><h2 id="th">和歌山の歴代トップ10</h2><ol class="rows" id="top"><li><span class="pop">1</span><div class="b" style="--w:100.0%"><span><b>28日</b>2019/6/26〜7/23</span></div></li><li><span class="pop">2</span><div class="b" style="--w:78.6%"><span><b>22日</b>2016/9/12〜10/3</span></div></li><li><span class="pop">3</span><div class="b" style="--w:75.0%"><span><b>21日</b>2008/1/20〜2/9</span></div></li><li><span class="pop">4</span><div class="b" style="--w:71.4%"><span><b>20日</b>1941/6/11〜6/30</span></div></li><li><span class="pop">4</span><div class="b" style="--w:71.4%"><span><b>20日</b>1952/6/14〜7/3</span></div></li><li><span class="pop">6</span><div class="b" style="--w:64.3%"><span><b>18日</b>1998/9/15〜10/2</span></div></li><li><span class="pop">6</span><div class="b" style="--w:64.3%"><span><b>18日</b>2007/7/1〜7/18</span></div></li><li><span class="pop">6</span><div class="b" style="--w:64.3%"><span><b>18日</b>2024/6/15〜7/2</span></div></li><li><span class="pop">9</span><div class="b" style="--w:60.7%"><span><b>17日</b>1985/6/18〜7/4</span></div></li><li><span class="pop">10</span><div class="b" style="--w:57.1%"><span><b>16日</b>1905/6/10〜6/25</span></div></li></ol><p class="note" id="about">和歌山の連続降水記録は、1886年からの観測で28日（2019/6/26〜7/23）が最長。2番目は22日（2016/9/12〜10/3）、3番目は21日（2008/1/20〜2/9）だよ。</p></div>
+ <div><h2>最近30日</h2><div id="cal"></div><p class="note">しずくが大きいほど、たくさん降った日。いちばん小さいのは、ぱらっと降っただけの日だよ。</p></div>
+</div></section>
+
+<section id="zen"><div class="in">
+ <div class="mapbox"><div class="lead"><h2>全国の<br>いまの連続日数</h2><p id="cnt" class="pop"></p><p>タイルを押すと、その街の記録が見られるよ</p><ul id="key"></ul></div>
+ <div id="map"></div></div>
+ <h3 class="exh">ほかにも見たい、雨や雪の街</h3><div id="ex"></div>
+</div></section>
+
+<section id="rank"><div class="in two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+ <div><h2>いま降り続いてる街</h2><ol class="rows" id="now"></ol></div>
+ <div><h2>57の街の歴代トップ10</h2><ol class="rows" id="all"></ol><p class="note">同じ街が何度も入ることもあるよ。</p></div>
+</div></section>
+
+<footer><div class="in"><h2>数えかた</h2><p>「いつまで降るん」は、全国57の街の連続降水日数と歴代の連続降水記録を、見やすくまとめたサイトだよ。</p><ul>
+<li>雨か雪が少しでも降った日を「降った日」と数えるよ。ぱらっと降っただけ（0.5mm未満）の日も入れる。</li>
+<li>今日の分は、0.5mm以上降ったらすぐ足す。ぱらっと降っただけの日は、次の日に気象庁の記録が出てから足すよ。</li>
+<li>だから今日まだ増えていなくても、きのうまでの連続はそのまま出してる。</li>
+<li>順位は、1886年以降（それより遅く観測が始まった街は、始まってから）に起きた「連続」ぜんぶの中での順位。観測が抜けた日は、そこで途切れたことにしてる。</li>
+<li>県庁のある街が基本。埼玉は熊谷、滋賀は彦根の記録だよ。</li>
+<li>今日と最近の数字は速報なので、あとで変わることがある。</li></ul>
+<p>出典：<a href="https://www.data.jma.go.jp/risk/obsdl/index.php">気象庁「過去の気象データ・ダウンロード」</a>、<a href="https://www.data.jma.go.jp/stats/data/mdrr/index.html">「最新の気象データ」</a>を加工して作成。気象庁とは関係のない非公式サイトです。</p>
+<nav aria-labelledby="tw"><h2 id="tw">街ごとの連続雨</h2><p id="towns"><a href="../sapporo/" data-id="47412">札幌</a><a href="../aomori/" data-id="47575">青森</a><a href="../morioka/" data-id="47584">盛岡</a><a href="../sendai/" data-id="47590">仙台</a><a href="../akita/" data-id="47582">秋田</a><a href="../yamagata/" data-id="47588">山形</a><a href="../fukushima/" data-id="47595">福島</a><a href="../mito/" data-id="47629">水戸</a><a href="../utsunomiya/" data-id="47615">宇都宮</a><a href="../maebashi/" data-id="47624">前橋</a><a href="../kumagaya/" data-id="47626">熊谷</a><a href="../chiba/" data-id="47682">千葉</a><a href="../tokyo/" data-id="47662">東京</a><a href="../yokohama/" data-id="47670">横浜</a><a href="../niigata/" data-id="47604">新潟</a><a href="../toyama/" data-id="47607">富山</a><a href="../kanazawa/" data-id="47605">金沢</a><a href="../fukui/" data-id="47616">福井</a><a href="../kofu/" data-id="47638">甲府</a><a href="../nagano/" data-id="47610">長野</a><a href="../gifu/" data-id="47632">岐阜</a><a href="../shizuoka/" data-id="47656">静岡</a><a href="../nagoya/" data-id="47636">名古屋</a><a href="../tsu/" data-id="47651">津</a><a href="../hikone/" data-id="47761">彦根</a><a href="../kyoto/" data-id="47759">京都</a><a href="../osaka/" data-id="47772">大阪</a><a href="../kobe/" data-id="47770">神戸</a><a href="../nara/" data-id="47780">奈良</a><a href="../wakayama/" data-id="47777">和歌山</a><a href="../tottori/" data-id="47746">鳥取</a><a href="../matsue/" data-id="47741">松江</a><a href="../okayama/" data-id="47768">岡山</a><a href="../hiroshima/" data-id="47765">広島</a><a href="../yamaguchi/" data-id="47784">山口</a><a href="../tokushima/" data-id="47895">徳島</a><a href="../takamatsu/" data-id="47891">高松</a><a href="../matsuyama/" data-id="47887">松山</a><a href="../kochi/" data-id="47893">高知</a><a href="../fukuoka/" data-id="47807">福岡</a><a href="../saga/" data-id="47813">佐賀</a><a href="../nagasaki/" data-id="47817">長崎</a><a href="../kumamoto/" data-id="47819">熊本</a><a href="../oita/" data-id="47815">大分</a><a href="../miyazaki/" data-id="47830">宮崎</a><a href="../kagoshima/" data-id="47827">鹿児島</a><a href="../naha/" data-id="47936">那覇</a><a href="../asahikawa/" data-id="47407">旭川</a><a href="../kushiro/" data-id="47418">釧路</a><a href="../hakodate/" data-id="47430">函館</a><a href="../shinjo/" data-id="47520">新庄</a><a href="../joetsu-takada/" data-id="47612">上越高田</a><a href="../owase/" data-id="47663">尾鷲</a><a href="../hachijojima/" data-id="47678">八丈島</a><a href="../yakushima/" data-id="47836">屋久島</a><a href="../amami-naze/" data-id="47909">奄美名瀬</a><a href="../ishigakijima/" data-id="47918">石垣島</a></p></nav>
+</div></footer>
+
+<script src="../app.js"></script></body></html>

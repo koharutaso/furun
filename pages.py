@@ -6,7 +6,16 @@ ROOT = Path(__file__).parent
 PUB = ROOT / "public"
 CONF = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 SITE = CONF["url"].rstrip("/")   # 例 https://example.com
-INDEX = CONF["index"]            # false の間は検索結果に出さない（独自ドメインをつないだら true にする）
+INDEX = CONF["index"]            # false の間は検索結果に出さない
+GA4, GSC = CONF["ga4"], CONF["gsc"]   # GA4 の測定ID（G-…）と、Search Console の確認用の文字列。空なら何も入れない
+if (GA4 and not re.fullmatch(r"G-[A-Z0-9]+", GA4)) or re.search(r'[<>"\s]', GSC):
+    raise SystemExit("site.json の ga4 か gsc の形がおかしい")
+GA_JS = f'''<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA4}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});
+document.getElementById('share').addEventListener('click',()=>gtag('event','share',{{method:'X',content_type:'town',item_id:document.getElementById('place').value}}))</script>
+''' if GA4 else ""
+GA_NOTE = '''<p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p>
+''' if GA4 else ""
 OG_VER = 2     # 画像を描き直したら増やす（Xなどが古い画像を使い回すため）
 OG_MAX = 160   # public/og/ に用意してある日数の上限
 # 地点番号: (URL, 表示名, 都道府県)
@@ -102,7 +111,7 @@ def decorate(data):
 
 
 def fill(tpl, v):
-    raw = {"CANON", "TOP", "TOWNS"}
+    raw = {"CANON", "TOP", "TOWNS", "GA_JS", "GA_NOTE"}
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]] if m[1] in raw else html.escape(str(v[m[1]])), tpl)
     return out
 
@@ -125,7 +134,7 @@ def view(s, data, root):
     towns = "".join(f'<a href="{root}{C[k][0]}/" data-id="{k}">{C[k][1]}</a>' for k in C)
     return c, og, dict(NUM=n, UNIT="日" if n else "日。", SAY="連続で降ってる！" if n else "雨はおやすみ中", SUB=sub, RK=rk, RK2=rk2,
                        TH=f"{C[s['id']][2] if s['id'] in list(C)[:47] else C[s['id']][1]}の歴代トップ10", TOP=rows, ABOUT=s["about"], TOWNS=towns,
-                       CLOCK=f"{md(data['today'])} {data['clock']}までの観測", ROOT=root)
+                       CLOCK=f"{md(data['today'])} {data['clock']}までの観測", ROOT=root, GA_JS=GA_JS if root else "", GA_NOTE=GA_NOTE if root else "")
 
 
 def write(data, preview=None):
@@ -143,6 +152,8 @@ def write(data, preview=None):
     v.update(TITLE=title, OGT=title, H1="今日で何日連続雨？ それ、歴代何位？", PLACE="", HOME=root or "./", CANON=canon("/"), IMG=f"{SITE}/og/top.png?v={OG_VER}",
              DESC="連続降水記録が見やすいサイト。東京、大阪など全国57の街の連続降水日数と、1886年からの歴代ランキングがひと目でわかる。雨も雪も、毎日自動で更新。")
     files["index.html"] = fill(tpl, v)
+    if GSC:
+        files["index.html"] = files["index.html"].replace("<meta name=\"viewport\"", f'<meta name="google-site-verification" content="{GSC}">\n<meta name="viewport"', 1)
     if preview:
         Path(preview).write_text(files["index.html"], encoding="utf-8")
         return

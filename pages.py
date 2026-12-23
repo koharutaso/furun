@@ -1,5 +1,5 @@
 """data.json から、トップページと街ごとのページ（57枚）、sitemap を作る。"""
-import datetime as dt, html, json, re
+import datetime as dt, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -128,24 +128,38 @@ def view(s, data, root):
                        CLOCK=f"{md(data['today'])} {data['clock']}までの観測", ROOT=root)
 
 
-def write(data):
+def write(data, preview=None):
+    """リンクや部品の場所は必ず / から書く。街を選ぶとURLが変わるので、相対で書くと迷子になる。
+    preview は、別の場所で見本を開くためのトップページだけを書き出す先"""
+    root = "" if preview else "/"
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     st = {s["id"]: s for s in data["st"]}
     if set(st) != set(C):
         raise RuntimeError("地点の一覧が合わない")
     canon = lambda path: f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}">\n' if INDEX else '<meta name="robots" content="noindex">\n'
     files = {}
-    _, _, v = view(st["47662"], data, "")
+    _, _, v = view(st["47662"], data, root)
     title = "いつまで降るん｜今日で何日連続の雨？歴代何位？"
-    v.update(TITLE=title, OGT=title, H1="今日で何日連続雨？ それ、歴代何位？", PLACE="", HOME="./", CANON=canon("/"), IMG=f"{SITE}/og/top.png?v={OG_VER}",
+    v.update(TITLE=title, OGT=title, H1="今日で何日連続雨？ それ、歴代何位？", PLACE="", HOME=root or "./", CANON=canon("/"), IMG=f"{SITE}/og/top.png?v={OG_VER}",
              DESC="連続降水記録が見やすいサイト。東京、大阪など全国57の街の連続降水日数と、1886年からの歴代ランキングがひと目でわかる。雨も雪も、毎日自動で更新。")
     files["index.html"] = fill(tpl, v)
+    if preview:
+        Path(preview).write_text(files["index.html"], encoding="utf-8")
+        return
+    files["404.html"] = '''<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>ページが見つからない｜いつまで降るん</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body><div class="in" style="min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px">
+<img src="/icon.svg" alt="" width="170" height="170"><h1 style="font-size:30px">ここには何も降ってないみたい</h1>
+<a class="pop" href="/" style="background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:15px 28px">トップへもどる</a></div></body></html>
+'''
     for k, s in st.items():
         slug, name, _ = C[k]
-        c, og, v = view(s, data, "../")
+        c, og, v = view(s, data, "/")
         m = s["top"][0]
         v.update(TITLE=f"{full(k)}の連続雨は今日で何日？歴代何位？｜いつまで降るん", OGT=og, H1=f"{full(k)}の連続雨は今日で何日？",
-                 PLACE=k, HOME="../", CANON=canon(f"/{slug}/"), IMG=f"{SITE}/og/{image(slug, c['n'])}.png?v={OG_VER}",
+                 PLACE=k, HOME="/", CANON=canon(f"/{slug}/"), IMG=f"{SITE}/og/{image(slug, c['n'])}.png?v={OG_VER}",
                  DESC=f"{full(k)}の連続降水日数を毎日自動で更新。いまの連続が歴代何位かひと目でわかる。連続降水記録の1位は{m[0]}日（{span(m[1], m[2])}）。歴代トップ10と最近30日の雨も。")
         files[f"{slug}/index.html"] = re.sub(r'<meta name="claude:search".*\n', "", fill(tpl, v))
     if INDEX:
@@ -160,7 +174,9 @@ def write(data):
         f.write_text(text, encoding="utf-8")
 
 
-if __name__ == "__main__":     # 見た目だけ変えたとき用（データはそのまま）
+if __name__ == "__main__" and len(sys.argv) > 1:      # python3 pages.py 見本.html
+    write(json.loads((PUB / "data.json").read_text(encoding="utf-8")), preview=sys.argv[1])
+elif __name__ == "__main__":     # 見た目だけ変えたとき用（データはそのまま）
     p = PUB / "data.json"
     data = json.loads(p.read_text(encoding="utf-8"))
     decorate(data)

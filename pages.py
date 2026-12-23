@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 PUB = ROOT / "public"
-SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))["url"].rstrip("/")   # 例 https://example.com
+CONF = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+SITE = CONF["url"].rstrip("/")   # 例 https://example.com
+INDEX = CONF["index"]            # false の間は検索結果に出さない（独自ドメインをつないだら true にする）
 OG_MAX = 160   # public/og/ に用意してある日数の上限
 # 地点番号: (URL, 表示名, 都道府県)
 C = {k: v.split() for k, v in (l.split(":") for l in """47412:sapporo 札幌 北海道
@@ -125,7 +127,7 @@ def write(data):
     st = {s["id"]: s for s in data["st"]}
     if set(st) != set(C):
         raise RuntimeError("地点の一覧が合わない")
-    canon = lambda path: f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}">\n' if SITE else ""
+    canon = lambda path: f'<link rel="canonical" href="{SITE}{path}"><meta property="og:url" content="{SITE}{path}">\n' if INDEX else '<meta name="robots" content="noindex">\n'
     files = {}
     _, _, v = view(st["47662"], data, "")
     title = "いつまで降るん｜今日で何日連続の雨？歴代何位？"
@@ -140,7 +142,7 @@ def write(data):
                  PLACE=k, HOME="../", CANON=canon(f"/{slug}/"), IMG=f"{SITE}/og/{c['n'] if c['n'] <= OG_MAX else 'top'}.png",
                  DESC=f"{full(k)}の連続降水日数を毎日自動で更新。いまの連続が歴代何位かひと目でわかる。連続降水記録の1位は{m[0]}日（{span(m[1], m[2])}）。歴代トップ10と最近30日の雨も。")
         files[f"{slug}/index.html"] = re.sub(r'<meta name="claude:search".*\n', "", fill(tpl, v))
-    if SITE:
+    if INDEX:
         u = "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{data['today']}</lastmod></url>\n" for p in [""] + [f"{C[k][0]}/" for k in C])
         files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{u}</urlset>\n'
         files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"

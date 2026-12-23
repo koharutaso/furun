@@ -18,7 +18,7 @@ button,select{font:inherit;color:inherit}:focus-visible{outline:4px solid var(--
 .pick svg{position:absolute;right:20px;top:23px;width:16px;pointer-events:none}
 .big{display:flex;align-items:baseline;column-gap:12px;margin-top:20px}
 #num{font:400 clamp(120px,21vw,230px)/.95 var(--pop);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;padding-left:6px}
-#unit{font:400 clamp(38px,5.4vw,60px)/1 var(--pop)}#say{font:400 clamp(28px,4.4vw,46px)/1.2 var(--pop);margin-top:12px}
+#unit{font:400 clamp(38px,5.4vw,60px)/1 var(--pop)}#say{font:400 clamp(28px,4.4vw,46px)/1.2 var(--pop);margin-top:26px}
 #sub{font-weight:700;font-size:17px;margin-top:8px}
 .rank{display:inline-block;background:var(--lemon);border-radius:26px;padding:14px 24px 16px;margin-top:16px;transform:rotate(-1.5deg);box-shadow:0 6px 0 #e9b92b}
 .rank b{font:400 clamp(26px,4vw,40px)/1.2 var(--pop);display:block}.rank span{font-weight:700;font-size:15px}

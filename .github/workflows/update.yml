@@ -12,6 +12,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+      - run: |
+          python3 - <<'P'
+          import json, datetime as dt, update as u
+          st = json.load(open('state.json'))['st']
+          got = u.parse_past(u.get_past(list(st), dt.date(2026,12,1), dt.date(2026,12,22)), st)
+          ng = [(s['name'], d) for k, s in st.items() for d in s['days'] if d[0] >= '2026-12-01' and got[k].get(d[0], [None, 0]) != d[1:]]
+          print('CHECK', len(got), sum(map(len, got.values())), 'NG', len(ng), ng[:5])
+          assert not ng
+          P
       - run: python3 update.py
       - run: |
           git config user.name "github-actions[bot]"

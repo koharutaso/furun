@@ -1,7 +1,8 @@
 name: 雨データの自動更新
 on:
   schedule:
-    - cron: "52 */3 * * *"   # 3時間ごと
+    # GitHubは予定をよく飛ばすので30分ごとに起こし、前の更新から3時間近くたったときだけ動く（update.py --if-old）
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +13,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: python3 update.py
+      - run: python3 update.py ${{ github.event_name == 'schedule' && '--if-old' || '' }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

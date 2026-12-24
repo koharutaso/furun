@@ -161,7 +161,16 @@ def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace('},{', '},\n{'), encoding="utf-8")
 
 
+def fresh(data, now=None):
+    """前の更新から3時間近くたつまでは True（何も取りに行かない）"""
+    last = dt.datetime.combine(D(data["today"]), dt.time()) + dt.timedelta(hours=int(data["clock"][:2]), minutes=int(data["clock"][3:]))
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).replace(tzinfo=None)
+    return now - last < dt.timedelta(minutes=170)
+
+
 if __name__ == "__main__":
+    if "--if-old" in sys.argv and fresh(json.loads((ROOT / "public/data.json").read_text(encoding="utf-8"))):
+        sys.exit(print("まだ新しいので何もしない"))
     state = json.loads((ROOT / "state.json").read_text(encoding="utf-8"))
     try:
         data = build(state, get_now(), get_past)
